@@ -1,0 +1,437 @@
+/* Variables couleurs selon charte graphique */
+:root {
+    --couleur-pierre: #d4c8b0;
+    --couleur-vin: #8b2635;
+    --couleur-vert: #2e5339;
+    --couleur-nature: #a3b18a;
+    --blanc: #fefefe;
+    --texte: #333333;
+}
+
+/* Reset et base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--texte);
+}
+
+/* Lien d'évitement pour aller directement au contenu principal */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 10px;
+    background: var(--couleur-vin);
+    color: var(--blanc);
+    padding: 8px 12px;
+    z-index: 2000;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.skip-link:focus-visible {
+    left: 10px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navigation */
+.navbar {
+    background-color: var(--blanc);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.nav-logo a {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--couleur-vin);
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--texte);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--couleur-vin);
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--couleur-vin);
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('https://via.placeholder.com/1920x600') center/cover no-repeat;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--blanc);
+    margin-top: 70px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-carousel {
+    position: relative;
+    height: 60vh;
+    margin-top: 70px;
+    overflow: hidden; /* Masque les slides qui ne sont pas actives */
+}
+
+.carousel-slider {
+    display: flex; /* Aligner les slides horizontalement */
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out; /* Ajout d'une transition pour l'effet de glissement */
+}
+
+.slide {
+    min-width: 100%; /* Chaque slide prend 100% de la largeur du carrousel */
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--blanc);
+    
+    /* Overlay pour améliorer la lisibilité */
+    position: relative;
+}
+
+/* Overlay sur le slide */
+.slide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+    z-index: 1; /* Assure que le texte est au-dessus de l'overlay */
+}
+
+/* Définition des images de fond pour chaque slide */
+.hero-carousel .slide:nth-child(1) {
+    /* Image par défaut si vous n'avez pas d'autres images */
+    background-image: url('images/cahorscity.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-carousel .slide:nth-child(2) {
+    /* Utilisation de l'image du Pont Valentré téléchargée */
+    background-image: url('images/Cahors_-_Pont_Valentré_03.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-carousel .slide:nth-child(3) {
+    /* Image Saint-Cirq-Lapopie */
+    background-image: url('images/saint-cirq-lapopie.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-carousel .slide:nth-child(4) {
+    /* Image Gouffre de Padirac */
+    background-image: url('images/gouffredepadirac.webp');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-carousel .slide:nth-child(5) {
+    /* Image village pittoresque */
+    background-image: url('images/village-de-puy-l-evecc82que-lot-tourisme-c-novello-150812-153837-scaled-1600x784.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-carousel .slide:nth-child(6) {
+    /* Image Office de Tourisme */
+    background-image: url('images/officedetourisme.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-carousel .slide:nth-child(7) {
+    /* Image Vignobles de Cahors */
+    background-image: url('images/3b2a7c52-69b4-415a-9d41-93e4e82f71a7.png');
+    background-size: cover;
+    background-position: center;
+}
+
+
+
+/* Styles des boutons */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--blanc);
+    border: none;
+    padding: 10px 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 20; /* Au-dessus des slides */
+    transition: background 0.3s;
+}
+
+.carousel-btn:hover {
+    background: var(--couleur-vin);
+}
+
+.prev-btn {
+    left: 10px;
+}
+
+.next-btn {
+    right: 10px;
+}
+/* Sections générales */
+.section {
+    padding: 80px 0;
+}
+
+.section-alt {
+    background-color: var(--couleur-pierre);
+}
+
+.section h2 {
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--couleur-vert);
+    font-size: 2.5rem;
+}
+
+/* Grille événements */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.event-card {
+    background: var(--blanc);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-date {
+    background: var(--couleur-vin);
+    color: var(--blanc);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.event-card h3 {
+    color: var(--couleur-vert);
+    margin-bottom: 10px;
+}
+
+/* Grille tourisme */
+.tourism-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.tourism-card {
+    background: var(--blanc);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.tourism-card h3 {
+    color: var(--couleur-vin);
+    margin-bottom: 15px;
+}
+
+/* Grille articles avec images uniformisées */
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.article-card {
+    background: var(--blanc);
+    border-radius: 10px;
+    padding: 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+}
+
+.article-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.article-content {
+    padding: 25px;
+}
+
+.article-card h2 {
+    margin-bottom: 15px;
+    color: var(--couleur-vin);
+}
+
+/* Grille informations pratiques */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.info-card {
+    background: var(--couleur-nature);
+    color: var(--blanc);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Footer */
+.footer {
+    background: var(--couleur-vert);
+    color: var(--blanc);
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* Style de focus visible pour les éléments interactifs (accessibilité clavier) */
+:focus-visible {
+    outline: 3px solid var(--couleur-vin);
+    outline-offset: 2px;
+}
+
+/* Carte interactive */
+#map {
+    height: min(600px, 70vh);
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: var(--blanc);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+        padding: 20px 0;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-link {
+        padding: 15px 0;
+        display: block;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .nav-toggle.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .section h2 {
+        font-size: 2rem;
+    }
+}

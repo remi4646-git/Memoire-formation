@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carte Interactive - Cahors 2025-2026</title>
+    <link rel="stylesheet" href="projet.css" />
+    <!-- Leaflet CSS pour la map -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+</head>
+<body>
+    <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
+    <!-- Navigation -->
+    <nav class="navbar" aria-label="Navigation principale">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="index.html">Bienvenue à Cahors</a></div>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="nav-menu" type="button">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <div class="nav-menu" id="nav-menu">
+                 <a href="evenement.html" class="nav-link">Événements</a>
+                 <a href="tourisme.html" class="nav-link">Tourisme</a>
+                 <a href="pratiqueetcontact.html" class="nav-link">Pratique et Contact</a>
+                 <a href="carte-interactive.html" class="nav-link active">Carte Interactive</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="contenu-principal">
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Carte Interactive de Cahors</h1>
+            <p>Découvrez tous les points d'intérêt, services et monuments de la ville</p>
+        </div>
+    </header>
+
+    <!-- Section Map -->
+    <section class="section" aria-labelledby="titre-carte">
+        <div class="container">
+            <h2 id="titre-carte">Plan interactif de Cahors</h2>
+            <p>Cette carte met en avant les principaux points d’intérêt : gare, office de tourisme, hôpital, hébergements, services utiles et monuments UNESCO.</p>
+            <div id="map" aria-label="Carte interactive de la ville de Cahors"></div>
+            
+            <!-- Légende de la map -->
+            <div style="margin-top: 40px; padding: 20px; background-color: #f5f5f5; border-radius: 10px;">
+                <h3 style="color: var(--couleur-vin); margin-bottom: 15px;">Légende des marqueurs</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div><strong style="color: #0078D4;">🔵 Accès & Transport</strong> - Gare SNCF, Bus, Parkings</div>
+                    <div><strong style="color: #107C10;">🟢 Office de Tourisme</strong> - Informations et services</div>
+                    <div><strong style="color: #D13438;">🔴 Santé & Urgences</strong> - Hôpital, Pharmacies</div>
+                    <div><strong style="color: #FF8C00;">🟠 Hébergements</strong> - Hôtels, Chambres d'hôtes</div>
+                    <div><strong style="color: #737373;">⚫ Services Utiles</strong> - Banques, Postes, Commerces</div>
+                    <div><strong style="color: #9932CC;">🟣 Monuments UNESCO</strong> - Patrimoine mondial</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Ville de Cahors - Carte Interactive</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS pour la map -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <!-- Notre script de map -->
+    <script src="map.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

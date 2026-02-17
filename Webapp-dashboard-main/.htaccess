@@ -1,0 +1,19 @@
+# Activer la réécriture d'URL et rediriger les requêtes vers index.php (front controller)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /Webapp-dashboard-main/
+
+    # Si la requête cible un fichier ou un répertoire existant, le servir directement
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Sinon, réécrire vers index.php (conserver la chaîne de requête)
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Utiliser index.php comme page par défaut d'un répertoire
+DirectoryIndex index.php index.html
+
+# Permettre de transmettre les informations de chemin aux scripts PHP
+AcceptPathInfo On

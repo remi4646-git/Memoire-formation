@@ -1,0 +1,18 @@
+{
+  "name": "webapp-dashboard-main",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal package.json added to satisfy npm",
+  "scripts": {
+    "start": "echo \"No JS start script defined.\" && exit 0",
+    "dev": "live-server --port=3000"
+  },
+  "dependencies": {
+    "jquery": "^3.6.0",
+    "datatables.net": "^1.13.6",
+    "chart.js": "^4.3.0"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
